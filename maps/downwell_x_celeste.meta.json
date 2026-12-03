@@ -1,0 +1,12 @@
+{
+  "id": "downwell_x_celeste",
+  "name": "downwell_x_celeste",
+  "author": "alberdura",
+  "theme": 1,
+  "rooms": 6,
+  "difficulty": "Normal",
+  "sizeBytes": 111900,
+  "description": "It is a map inspired by the game Downwell.",
+  "updatedAt": "2026-12-03T23:24:43Z",
+  "issueNumber": 1
+}
