@@ -1,0 +1,105 @@
+name: Process Map Submission
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  validate-and-pr:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'map-submission') &&
+      !contains(github.event.issue.labels.*.name, 'pr-opened')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Save issue body
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          printf '%s' "$ISSUE_BODY" > /tmp/issue_body.md
+
+      - name: Validate and extract map submission
+        id: process
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/process_issue.py \
+            --issue-number "${{ github.event.issue.number }}" \
+            --issue-body-file /tmp/issue_body.md \
+            --result-json /tmp/process_result.json
+
+      - name: Comment validation error on failure
+        if: steps.process.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ERR_MSG=$(python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('/tmp/process_result.json')
+          if p.is_file():
+              print(json.loads(p.read_text()).get('error', 'Unknown validation error.'))
+          else:
+              print('Validation script failed unexpectedly.')
+          PY
+          )
+          gh issue edit "${{ github.event.issue.number }}" --add-label "invalid-map" || true
+          gh issue comment "${{ github.event.issue.number }}" --body "❌ **Map validation failed:**
+
+          \`$ERR_MSG\`
+
+          Please fix the issue, edit this issue (or attach a valid \`.c3map\` / single-map \`.zip\` <= 512 KB), and the bot will re-check automatically."
+          exit 1
+
+      - name: Create submission branch and open Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          eval "$(python3 - <<'PY'
+          import json, shlex
+          from pathlib import Path
+          d = json.loads(Path('/tmp/process_result.json').read_text())
+          for k in ('id', 'name', 'author', 'theme', 'rooms', 'difficulty', 'sizeBytes', 'branch', 'c3mapPath', 'metaPath'):
+              print(f"MAP_{k.upper()}={shlex.quote(str(d[k]))}")
+          PY
+          )"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -b "$MAP_BRANCH"
+          git add "$MAP_C3MAPPATH" "$MAP_METAPATH"
+          git commit -m "Add map: $MAP_NAME by $MAP_AUTHOR (#${{ github.event.issue.number }})"
+          git push -u origin "$MAP_BRANCH" --force
+
+          PR_URL=$(gh pr create \
+            --base main \
+            --head "$MAP_BRANCH" \
+            --title "Add map: $MAP_NAME by $MAP_AUTHOR" \
+            --body "Automated community map submission from #${{ github.event.issue.number }}.
+
+          - **ID:** \`$MAP_ID\`
+          - **Author:** $MAP_AUTHOR
+          - **Theme:** Chapter $MAP_THEME
+          - **Difficulty:** $MAP_DIFFICULTY
+          - **Rooms:** $MAP_ROOMS
+          - **Size:** $MAP_SIZEBYTES bytes
+
+          Closes #${{ github.event.issue.number }}")
+
+          gh issue edit "${{ github.event.issue.number }}" --remove-label "invalid-map" || true
+          gh issue edit "${{ github.event.issue.number }}" --add-label "pr-opened" || true
+          gh issue comment "${{ github.event.issue.number }}" --body "✅ **Validation passed!** Pull Request opened for maintainer review: $PR_URL"

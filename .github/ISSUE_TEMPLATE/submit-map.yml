@@ -1,0 +1,85 @@
+name: Submit Community Map / Enviar Mapa Comunitario
+description: Share a custom .c3map level for Celeste 3DS (validates automatically and opens a PR).
+title: "[Map] "
+labels: ["map-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Celeste 3DS Community Map Submission
+        Upload a `.c3map` compiled in the Celeste 3DS Web Map Editor (<= 512 KB, at least 1 room and 1 Player Spawn, zero copyrighted assets).
+
+  - type: input
+    id: map_name
+    attributes:
+      label: Map Name
+      description: Display title shown on Nintendo 3DS and the web catalog (max 47 chars).
+      placeholder: e.g. Frozen Summit Trial
+    validations:
+      required: true
+
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      description: Creator name or handle (max 31 chars).
+      placeholder: e.g. alberdura
+    validations:
+      required: true
+
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Visual Theme
+      description: Chapter tileset & atmosphere used by the map (Ch. 1-8).
+      options:
+        - "1 - Forsaken City"
+        - "2 - Old Site"
+        - "3 - Celestial Resort"
+        - "4 - Golden Ridge"
+        - "5 - Mirror Temple"
+        - "6 - Reflection"
+        - "7 - The Summit"
+        - "8 - Core"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      options:
+        - "Easy"
+        - "Normal"
+        - "Hard"
+        - "Expert"
+    validations:
+      required: true
+
+  - type: input
+    id: rooms
+    attributes:
+      label: Rooms
+      description: Number of rooms in the map (auto-filled by the Web Editor).
+      placeholder: "1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Short optional description of your level.
+      placeholder: Short precision challenge with dream blocks...
+    validations:
+      required: false
+
+  - type: textarea
+    id: map_file
+    attributes:
+      label: Map File (.c3map or .zip)
+      description: |
+        **Drag and drop** your `.c3map` file (or a `.zip` containing a single `.c3map`) right into this box, wait for GitHub to finish uploading it, then click **Submit new issue**.
+      placeholder: Drop your .c3map (or .zip) file here...
+    validations:
+      required: true
