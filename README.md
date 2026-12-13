@@ -2,17 +2,19 @@
 
 Official community level hub for **Celeste 3DS** (maintained by `alberdura`), powered 100% by GitHub Issues, Pull Requests, GitHub Actions, and GitHub Pages.
 
+- **Web Map Editor / Editor Web de Mapas:** https://alberdura.github.io/Celeste3DS-MapEditor/
 - **Web Catalog / Catálogo Web:** https://alberdura.github.io/Celeste3DS-CommunityMaps/
 - **3DS Index (`catalog.tsv`):** https://alberdura.github.io/Celeste3DS-CommunityMaps/catalog.tsv
+- **Celeste 3DS Releases (`.3dsx` / `.cia`):** https://github.com/alberdura/Celeste3DS-releases
 
 ---
 
 ## English
 
 ### How to Submit a Map
-1. Open the **Celeste 3DS Web Map Editor** and build your level (make sure it has at least 1 room, 1 Player Spawn, and size `<= 512 KB`).
-2. Click **Publish to Community** in the top bar, fill in your author name and difficulty, and click **Download .c3map & Open Submission**.
-3. Drag & drop the downloaded `.c3map` (or `.zip` containing a single `.c3map`) into the GitHub issue box and submit.
+1. Open the **[Celeste 3DS Web Map Editor](https://alberdura.github.io/Celeste3DS-MapEditor/)** and build your level (make sure it has at least 1 room, 1 Player Spawn, and size `<= 512 KB`).
+2. Click **Publish to Community** in the top bar, fill in your author name and difficulty, and click **Download .zip & Open Submission**.
+3. Drag & drop the downloaded `.zip` (containing your single `.c3map`) into the GitHub issue box and submit.
 4. GitHub Actions validates your `.c3map` automatically and opens a Pull Request. Once merged, your level appears live in the catalog!
 
 ### How to Download & Play on Nintendo 3DS
@@ -25,9 +27,9 @@ Official community level hub for **Celeste 3DS** (maintained by `alberdura`), po
 ## Español
 
 ### Cómo enviar un mapa
-1. Abre el **Editor Web de Mapas de Celeste 3DS** y crea tu nivel (asegúrate de incluir al menos 1 sala, 1 *Player Spawn* y tamaño `<= 512 KB`).
-2. Pulsa **Publicar en Comunidad** en la barra superior, escribe tu nombre de autor y dificultad, y haz clic en **Descargar .c3map y abrir envío**.
-3. Arrastra el archivo `.c3map` descargado (o un `.zip` con un único `.c3map`) al cuadro del Issue en GitHub y pulsa *Submit*.
+1. Abre el **[Editor Web de Mapas de Celeste 3DS](https://alberdura.github.io/Celeste3DS-MapEditor/)** y crea tu nivel (asegúrate de incluir al menos 1 sala, 1 *Player Spawn* y tamaño `<= 512 KB`).
+2. Pulsa **Publicar en Comunidad** en la barra superior, escribe tu nombre de autor y dificultad, y haz clic en **Descargar .zip y abrir envío**.
+3. Arrastra el archivo `.zip` descargado (con un único `.c3map`) al cuadro del Issue en GitHub y pulsa *Submit*.
 4. GitHub Actions validará tu `.c3map` automáticamente y abrirá un Pull Request. Al aprobarlo, aparecerá en el catálogo.
 
 ### Cómo descargarlo y jugar en Nintendo 3DS

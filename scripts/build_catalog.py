@@ -138,6 +138,13 @@ def build_index_html(entries: list[dict[str, Any]], generated_at: str) -> str:
       text-decoration: none;
     }}
     .pill:hover {{ border-color: var(--accent); color: var(--accent); }}
+    .pill-primary {{
+      background: linear-gradient(135deg, #1b5c8c, #247bb8);
+      border: 1px solid #5ee2ff;
+      color: #ffffff;
+      font-weight: 700;
+    }}
+    .pill-primary:hover {{ background: linear-gradient(135deg, #2374b0, #2c92d8); color: #ffffff; }}
     main {{
       max-width: 1020px;
       margin: 0 auto;
@@ -206,9 +213,11 @@ def build_index_html(entries: list[dict[str, Any]], generated_at: str) -> str:
       or publish yours from the Web Map Editor.
     </p>
     <div class="links">
+      <a class="pill pill-primary" href="https://alberdura.github.io/Celeste3DS-MapEditor/" target="_blank" rel="noopener noreferrer">Open Map Editor / Abrir Editor ↗</a>
+      <a class="pill" href="https://github.com/alberdura/Celeste3DS-CommunityMaps/issues/new?template=submit-map.yml">Submit a Map</a>
+      <a class="pill" href="https://github.com/alberdura/Celeste3DS-releases" target="_blank" rel="noopener noreferrer">Celeste 3DS Releases</a>
       <a class="pill" href="catalog.tsv">catalog.tsv (3DS Index)</a>
       <a class="pill" href="catalog.json">catalog.json</a>
-      <a class="pill" href="https://github.com/alberdura/Celeste3DS-CommunityMaps/issues/new?template=submit-map.yml">Submit a Map</a>
     </div>
   </header>
   <main>
