@@ -9,6 +9,51 @@ Official community level hub for **Celeste 3DS** (maintained by `alberdura`), po
 
 ---
 
+## Screenshots / Capturas
+
+### Community Maps Running on Nintendo 3DS / Mapas de Comunidad en Nintendo 3DS
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/3ds_custom_1.png" width="280" alt="Community level dw_01_summit_well running on Nintendo 3DS" />
+      <br />
+      <sub><code>downwell_demo_map</code> (<code>dw_01_summit_well</code>) running on Nintendo 3DS / <i>Jugando en consola real</i></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/3ds_custom_2.png" width="280" alt="Community level dw_06_gran vertical shaft on Nintendo 3DS" />
+      <br />
+      <sub><code>downwell_demo_map</code> (<code>dw_06_gran</code>) with live bottom-screen minimap / <i>Minimapa y progreso en vivo</i></sub>
+    </td>
+  </tr>
+</table>
+
+### Design & Publish with the Web Map Editor / Crea y Publica con el Editor Web
+
+> Build custom levels directly in your browser at **[alberdura.github.io/Celeste3DS-MapEditor](https://alberdura.github.io/Celeste3DS-MapEditor/)** and submit `.zip` packages in two clicks! / *¡Diseña tus mapas desde el navegador y envíalos en `.zip` en dos clics!*
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/editor_1.png" width="290" alt="Web Map Editor multi-room canvas" />
+      <br />
+      <sub><b>2D Canvas &amp; 3DS Frame</b><br /><code>320×180</code> guide &amp; live tiles</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/editor_2.png" width="290" alt="Room & Respawn Node Connector" />
+      <br />
+      <sub><b>Room Node Connector</b><br />Custom exits &amp; respawns</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/editor_3.png" width="290" alt="Bilingual Spanish/English UI & PWA" />
+      <br />
+      <sub><b>Bilingual UI &amp; PWA</b><br />ES/EN &amp; IndexedDB cache</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## English
 
 ### How to Submit a Map
@@ -41,4 +86,4 @@ Official community level hub for **Celeste 3DS** (maintained by `alberdura`), po
 
 ## Rules / Normas
 - Only compiled `.c3map` v4 custom levels (`<= 512 KB`) are accepted.
-- **Zero copyrighted Celeste assets** (`.bin`, `.data`, `.meta`, `.bank`, `.png`) or engine source files are allowed.
+- **Zero copyrighted Celeste assets** (`.bin`, `.data`, `.meta`, `.bank`, `.png` game sprites) or engine source files are allowed.
