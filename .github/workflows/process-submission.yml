@@ -61,7 +61,7 @@ jobs:
 
           \`$ERR_MSG\`
 
-          Please fix the issue, edit this issue (or attach a valid \`.c3map\` / single-map \`.zip\` <= 512 KB), and the bot will re-check automatically."
+          Please fix the issue, edit this issue (or attach a valid single-map \`.zip\` with \`.c3map\` <= 512 KB), and the bot will re-check automatically."
           exit 1
 
       - name: Create submission branch and open Pull Request
