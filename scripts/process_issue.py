@@ -64,19 +64,38 @@ def find_section(sections: dict[str, str], *keywords: str) -> str:
     return ""
 
 
+def _is_map_attachment(url: str, label: str = "") -> bool:
+    parsed = urllib.parse.urlparse(url)
+    path = parsed.path.lower()
+    host = (parsed.hostname or "").lower()
+    lbl = (label or "").strip().lower()
+    if path.endswith((".zip", ".c3map")) or lbl.endswith((".zip", ".c3map")):
+        return True
+    if "/user-attachments/files/" in path:
+        return True
+    if host == "github.com" and re.search(r"/[^/]+/[^/]+/files/\d+/", path):
+        return True
+    return False
+
+
 def extract_attachment_url(text: str) -> tuple[str | None, str]:
     if not text:
         return None, ""
-    # Match Markdown links: [filename](url)
+    # 1. Markdown links: [filename](url)
     for m in re.finditer(r"\[([^\]]*)\]\((https?://[^\s)]+)\)", text):
         label, url = m.group(1).strip(), m.group(2).strip()
-        if "user-attachments" in url or url.lower().endswith((".c3map", ".zip")) or label.lower().endswith((".c3map", ".zip")):
-            return url, label
-    # Match bare URLs
+        if _is_map_attachment(url, label):
+            return url, label or Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).name
+    # 2. HTML anchor links: <a href="url">label</a>
+    for m in re.finditer(r'<a[^>]+href=["\'](https?://[^"\'>\s]+)["\'][^>]*>([^<]*)</a>', text, re.IGNORECASE):
+        url, label = m.group(1).strip(), m.group(2).strip()
+        if _is_map_attachment(url, label):
+            return url, label or Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).name
+    # 3. Bare URLs (strip trailing sentence punctuation)
     for m in re.finditer(r"(https?://[^\s<>)\]]+)", text):
-        url = m.group(1).strip()
-        if "user-attachments" in url or url.lower().endswith((".c3map", ".zip")):
-            return url, Path(urllib.parse.urlparse(url).path).name
+        url = m.group(1).strip().rstrip(".,;:!?\"'")
+        if _is_map_attachment(url):
+            return url, Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).name
     return None, ""
 
 
@@ -93,16 +112,7 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
         return new_req
 
 
-def download_attachment(url: str, label: str, tmp_dir: Path, github_token: str | None) -> Path:
-    parsed = urllib.parse.urlparse(url)
-    if parsed.scheme != "https":
-        raise ValueError(f"Only HTTPS attachment URLs are allowed (got '{parsed.scheme}').")
-
-    headers = {"User-Agent": "Celeste3DS-CommunityMaps-Bot/1.0"}
-    host = (parsed.hostname or "").lower()
-    if github_token and (host == "github.com" or host.endswith(".github.com") or host == "api.github.com"):
-        headers["Authorization"] = f"Bearer {github_token}"
-
+def _fetch_url_bytes(url: str, headers: dict[str, str]) -> tuple[bytes, str]:
     opener = urllib.request.build_opener(SafeRedirectHandler())
     req = urllib.request.Request(url, headers=headers)
     with opener.open(req, timeout=25) as resp:
@@ -110,6 +120,30 @@ def download_attachment(url: str, label: str, tmp_dir: Path, github_token: str |
         if len(raw) > MAX_DOWNLOAD_BYTES:
             raise ValueError("Downloaded attachment exceeds 1 MB limit.")
         cd = resp.headers.get("Content-Disposition", "")
+    return raw, cd
+
+
+def download_attachment(url: str, label: str, tmp_dir: Path, github_token: str | None) -> Path:
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme != "https":
+        raise ValueError(f"Only HTTPS attachment URLs are allowed (got '{parsed.scheme}').")
+
+    base_headers = {"User-Agent": "Celeste3DS-CommunityMaps-Bot/1.0"}
+    headers = dict(base_headers)
+    host = (parsed.hostname or "").lower()
+    used_auth = False
+    if github_token and (host == "github.com" or host.endswith(".github.com") or host == "api.github.com"):
+        headers["Authorization"] = f"Bearer {github_token}"
+        used_auth = True
+
+    try:
+        raw, cd = _fetch_url_bytes(url, headers)
+    except urllib.error.HTTPError as exc:
+        if used_auth and exc.code in (401, 403, 404):
+            # Public user-attachments URLs can reject Actions bearer tokens; retry unauthenticated
+            raw, cd = _fetch_url_bytes(url, base_headers)
+        else:
+            raise
 
     ext = ".c3map"
     for candidate in (label, Path(parsed.path).name, cd):
@@ -160,7 +194,7 @@ def main() -> int:
     theme_raw = find_section(sections, "theme", "tema")
     diff_raw = find_section(sections, "difficulty", "dificultad")
     desc = sanitize_text(find_section(sections, "description", "descripci"), 160)
-    file_sec = find_section(sections, "map file", "archivo")
+    file_sec = find_section(sections, "map file", "map package", "paquete", "archivo", ".zip")
 
     def fail(msg: str) -> int:
         args.result_json.write_text(json.dumps({"ok": False, "error": msg}, indent=2), encoding="utf-8")
@@ -174,7 +208,9 @@ def main() -> int:
 
     url, label = extract_attachment_url(file_sec)
     if not url:
-        return fail("No `.c3map` or `.zip` attachment URL found in the 'Map File' field. Please drag and drop your `.c3map` file into the issue box.")
+        url, label = extract_attachment_url(body)
+    if not url:
+        return fail("No .zip attachment URL found in the 'Map Package (.zip)' / 'Map File' field. Please drag and drop your .zip file generated by the Web Map Editor into the issue box.")
 
     token = os.environ.get("GITHUB_TOKEN", "").strip() or None
     with tempfile.TemporaryDirectory() as td:
