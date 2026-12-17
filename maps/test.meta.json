@@ -1,0 +1,12 @@
+{
+  "id": "test",
+  "name": "Test",
+  "author": "Doomantis",
+  "theme": 1,
+  "rooms": 1,
+  "difficulty": "Easy",
+  "sizeBytes": 2980,
+  "description": "Test :P",
+  "updatedAt": "2026-12-17T19:55:22Z",
+  "issueNumber": 11
+}
