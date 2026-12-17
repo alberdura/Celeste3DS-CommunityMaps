@@ -1,0 +1,12 @@
+{
+  "id": "test-2",
+  "name": "Test 2",
+  "author": "Doomantis",
+  "theme": 1,
+  "rooms": 3,
+  "difficulty": "Easy",
+  "sizeBytes": 9512,
+  "description": "A simple test that uses the tools of the Celeste 3ds Editor... Enjoy!!1",
+  "updatedAt": "2026-12-17T20:13:26Z",
+  "issueNumber": 13
+}
