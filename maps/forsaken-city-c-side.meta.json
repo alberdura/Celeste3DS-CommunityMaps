@@ -1,0 +1,12 @@
+{
+  "id": "forsaken-city-c-side",
+  "name": "Forsaken City - C Side",
+  "author": "BlazingMarcy",
+  "theme": 1,
+  "rooms": 3,
+  "difficulty": "Hard",
+  "sizeBytes": 42200,
+  "description": "this is just the C side",
+  "updatedAt": "2026-12-19T16:42:44Z",
+  "issueNumber": 18
+}
