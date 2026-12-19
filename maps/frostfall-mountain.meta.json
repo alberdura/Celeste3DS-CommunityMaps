@@ -1,0 +1,12 @@
+{
+  "id": "frostfall-mountain",
+  "name": "Frostfall Mountain",
+  "author": "Doomantis",
+  "theme": 1,
+  "rooms": 44,
+  "difficulty": "Normal",
+  "sizeBytes": 180728,
+  "description": "",
+  "updatedAt": "2026-12-18T21:00:26Z",
+  "issueNumber": 17
+}
