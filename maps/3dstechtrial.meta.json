@@ -1,0 +1,12 @@
+{
+  "id": "3dstechtrial",
+  "name": "3DSTechtrial",
+  "author": "AsheraTP",
+  "theme": 6,
+  "rooms": 12,
+  "difficulty": "Hard",
+  "sizeBytes": 89968,
+  "description": "Short rooms about Celeste high-knowledge techs (with, sometimes, a setup).",
+  "updatedAt": "2026-12-21T16:53:23Z",
+  "issueNumber": 21
+}
