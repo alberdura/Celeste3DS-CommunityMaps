@@ -1,0 +1,12 @@
+{
+  "id": "3ds-tech-trial",
+  "name": "3DS Tech trial",
+  "author": "AsheraTP",
+  "theme": 1,
+  "rooms": 12,
+  "difficulty": "Hard",
+  "sizeBytes": 89968,
+  "description": "2 checkpoints of both 5 rooms where you will need to use Celeste techs that work on this 3DS port. You will find a cpop (with setup, dw), demo (also with setup)",
+  "updatedAt": "2027-01-01T22:49:42Z",
+  "issueNumber": 25
+}
